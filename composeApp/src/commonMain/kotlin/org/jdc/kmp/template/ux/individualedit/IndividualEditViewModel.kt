@@ -4,6 +4,7 @@ import androidx.compose.material3.SelectableDates
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.icerock.moko.resources.StringResource
+import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -23,6 +24,7 @@ import org.dbtools.kmp.commons.compose.navigation3.ViewModelNavigation3Impl
 import org.dbtools.kmp.commons.text.EmailUtil
 import org.jdc.kmp.template.SharedResources
 import org.jdc.kmp.template.analytics.Analytics
+import org.jdc.kmp.template.cancel
 import org.jdc.kmp.template.domain.Individual
 import org.jdc.kmp.template.domain.inline.Email
 import org.jdc.kmp.template.domain.inline.FirstName
@@ -32,6 +34,7 @@ import org.jdc.kmp.template.domain.type.IndividualType
 import org.jdc.kmp.template.invalid_birth_date
 import org.jdc.kmp.template.invalid_email
 import org.jdc.kmp.template.model.repository.IndividualRepository
+import org.jdc.kmp.template.ok
 import org.jdc.kmp.template.required
 import kotlin.time.Clock
 
@@ -196,7 +199,9 @@ class IndividualEditViewModel(
                 dismissDialog(dialogUiStateMutableFlow)
             },
             onDismiss = { dismissDialog(dialogUiStateMutableFlow) },
-            onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) }
+            onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) },
+            confirmButtonText = { stringResource(SharedResources.strings.ok) },
+            dismissButtonText = { stringResource(SharedResources.strings.cancel) },
         )
     }
 
@@ -208,7 +213,9 @@ class IndividualEditViewModel(
                 dismissDialog(dialogUiStateMutableFlow)
             },
             onDismiss = { dismissDialog(dialogUiStateMutableFlow) },
-            onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) }
+            onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) },
+            confirmButtonText = { stringResource(SharedResources.strings.ok) },
+            dismissButtonText = { stringResource(SharedResources.strings.cancel) },
         )
     }
 }

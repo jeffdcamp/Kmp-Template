@@ -123,7 +123,7 @@ fun IndividualEditContent(
         DateClickableTextField(
             label = stringResource(SharedResources.strings.birth_date),
             localDate = formFields.birthDate,
-            localDateToText = { it.toString() },
+            localDateToText = { it?.toString().orEmpty() },
             onClick = onBirthDateClick,
             modifier = fieldModifier.testTag(IndividualEditScreenFields.BIRTH_DATE.name),
             errorText = formFields.birthDateError?.let { stringResource(it) }
@@ -132,7 +132,7 @@ fun IndividualEditContent(
         TimeClickableTextField(
             label = stringResource(SharedResources.strings.alarm_time),
             localTime = formFields.alarmTime,
-            localTimeToString = { it.toString() },
+            localTimeToString = { it?.toString().orEmpty() },
             onClick = onAlarmTimeClick,
             modifier = fieldModifier.testTag(IndividualEditScreenFields.ALARM_TIME.name)
         )
