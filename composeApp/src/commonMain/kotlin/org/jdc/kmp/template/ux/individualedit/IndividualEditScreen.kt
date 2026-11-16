@@ -13,7 +13,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import dev.icerock.moko.resources.StringResource
 import dev.icerock.moko.resources.compose.stringResource
 import org.dbtools.kmp.commons.compose.appbar.AppBarMenu
 import org.dbtools.kmp.commons.compose.appbar.AppBarMenuItem
@@ -109,41 +108,35 @@ fun IndividualEditContent(
             .fillMaxWidth()
             .padding(bottom = 4.dp)
 
-        val firstName by formFields.firstNameFlow.collectAsState()
-        val firstNameError: StringResource? by formFields.firstNameErrorFlow.collectAsState()
-        val lastName by formFields.lastNameFlow.collectAsState()
-        val phone by formFields.phoneNumberFlow.collectAsState()
-        val email by formFields.emailFlow.collectAsState()
-        val emailErrorText by formFields.emailErrorFlow.collectAsState()
-        val birthDate by formFields.birthDateFlow.collectAsState()
-        val birthDateError by formFields.birthDateErrorFlow.collectAsState()
-        val alarmTime by formFields.alarmTimeFlow.collectAsState()
-        val individualType by formFields.individualTypeFlow.collectAsState()
-        val individualTypeError by formFields.individualTypeErrorFlow.collectAsState()
-
         FlowTextField(
             label = stringResource(resource = SharedResources.strings.first_name),
-            text = firstName,
+            text = formFields.firstName,
             onChange = onFirstNameChange,
             modifier = fieldModifier.testTag(IndividualEditScreenFields.FIRST_NAME.name),
-            errorText = firstNameError?.let { stringResource(it) }
+            errorText = formFields.firstNameError?.let { stringResource(it) }
         )
-        FlowTextField(stringResource(SharedResources.strings.last_name), lastName, onLastNameChange, fieldModifier.testTag(IndividualEditScreenFields.LAST_NAME.name))
-        FlowTextField(stringResource(SharedResources.strings.phone), phone, onPhoneChange, fieldModifier.testTag(IndividualEditScreenFields.PHONE.name))
-        FlowTextField(stringResource(SharedResources.strings.email), email, onEmailChange, fieldModifier.testTag(IndividualEditScreenFields.EMAIL.name), emailErrorText?.let { stringResource(it) })
+        FlowTextField(stringResource(SharedResources.strings.last_name), formFields.lastName, onLastNameChange, fieldModifier.testTag(IndividualEditScreenFields.LAST_NAME.name))
+        FlowTextField(stringResource(SharedResources.strings.phone), formFields.phoneNumber, onPhoneChange, fieldModifier.testTag(IndividualEditScreenFields.PHONE.name))
+        FlowTextField(
+            stringResource(SharedResources.strings.email),
+            formFields.email,
+            onEmailChange,
+            fieldModifier.testTag(IndividualEditScreenFields.EMAIL.name),
+            formFields.emailError?.let { stringResource(it) }
+        )
 
         DateClickableTextField(
             label = stringResource(SharedResources.strings.birth_date),
-            localDate = birthDate,
+            localDate = formFields.birthDate,
             localDateToText = { it.toString() },
             onClick = onBirthDateClick,
             modifier = fieldModifier.testTag(IndividualEditScreenFields.BIRTH_DATE.name),
-            errorText = birthDateError?.let { stringResource(it) }
+            errorText = formFields.birthDateError?.let { stringResource(it) }
         )
 
         TimeClickableTextField(
             label = stringResource(SharedResources.strings.alarm_time),
-            localTime = alarmTime,
+            localTime = formFields.alarmTime,
             localTimeToString = { it.toString() },
             onClick = onAlarmTimeClick,
             modifier = fieldModifier.testTag(IndividualEditScreenFields.ALARM_TIME.name)
@@ -152,16 +145,16 @@ fun IndividualEditContent(
         DropdownMenuBoxField(
             label = stringResource(SharedResources.strings.individual_type),
             options = IndividualType.entries,
-            selectedOption = individualType,
+            selectedOption = formFields.individualType,
             onOptionSelected = { onIndividualTypeChange(it) },
             optionToText = { it.name },
-            errorText = individualTypeError?.let { stringResource(it) },
+            errorText = formFields.individualTypeError?.let { stringResource(it) },
             modifier = fieldModifier
                 .onPreviewKeyEvent { formKeyEventHandler(it, focusManager) }
                 .testTag(IndividualEditScreenFields.TYPE.name)
         )
 
-        SwitchField(stringResource(SharedResources.strings.available), formFields.availableFlow, onAvailableChange, fieldModifier.testTag(IndividualEditScreenFields.AVAILABLE.name))
+        SwitchField(stringResource(SharedResources.strings.available), formFields.available, onAvailableChange, fieldModifier.testTag(IndividualEditScreenFields.AVAILABLE.name))
     }
 }
 

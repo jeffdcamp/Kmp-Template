@@ -1,12 +1,12 @@
 package org.jdc.kmp.template.ux.individualedit
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.icerock.moko.resources.StringResource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
@@ -46,20 +46,8 @@ class IndividualEditViewModel(
     private val uiStateMutableFlow = MutableStateFlow<IndividualEditUiState>(IndividualEditUiState.Loading)
     val uiStateFlow: StateFlow<IndividualEditUiState> = uiStateMutableFlow
 
+    // original individual (keeps fields that are not on the form, such as id and householdId, when saving)
     private var individual = Individual()
-
-    private val firstNameFlow = MutableStateFlow("")
-    private val firstNameErrorFlow = MutableStateFlow<StringResource?>(null)
-    private val lastNameFlow = MutableStateFlow("")
-    private val phoneNumberFlow = MutableStateFlow("")
-    private val emailFlow = MutableStateFlow("")
-    private val emailErrorFlow = MutableStateFlow<StringResource?>(null)
-    private val birthDateFlow = MutableStateFlow<LocalDate?>(null)
-    private val birthDateErrorFlow = MutableStateFlow<StringResource?>(null)
-    private val alarmTimeFlow = MutableStateFlow<LocalTime?>(null)
-    private val individualTypeFlow = MutableStateFlow(IndividualType.UNKNOWN)
-    private val individualTypeErrorFlow = MutableStateFlow<StringResource?>(null)
-    private val availableFlow = MutableStateFlow(false)
 
     init {
         analytics.logEvent(AnalyticEvent(Analytics.EVENT_EDIT_INDIVIDUAL))
@@ -67,63 +55,59 @@ class IndividualEditViewModel(
     }
 
     private fun loadIndividual() = viewModelScope.launch {
-        if (individualEditRoute.individualId != null) {
-            individualRepository.getIndividual(individualEditRoute.individualId)?.let { loadedIndividual ->
-                setIndividual(loadedIndividual)
-                individual = loadedIndividual
-            }
-        }
+        individualEditRoute.individualId
+            ?.let { individualRepository.getIndividual(it) }
+            ?.let { individual = it }
 
-        uiStateMutableFlow.value = IndividualEditUiState.Ready(
-            IndividualEditFormFields(
-                firstNameFlow = firstNameFlow,
-                firstNameErrorFlow = firstNameErrorFlow,
-                lastNameFlow = lastNameFlow,
-                phoneNumberFlow = phoneNumberFlow,
-                emailFlow = emailFlow,
-                emailErrorFlow = emailErrorFlow,
-                birthDateFlow = birthDateFlow,
-                birthDateErrorFlow = birthDateErrorFlow,
-                alarmTimeFlow = alarmTimeFlow,
-                individualTypeFlow = individualTypeFlow,
-                individualTypeErrorFlow = individualTypeErrorFlow,
-                availableFlow = availableFlow,
-            )
-        )
+        uiStateMutableFlow.value = IndividualEditUiState.Ready(individual.toFormFields())
     }
 
-    private fun setIndividual(loadedIndividual: Individual) {
-        firstNameFlow.value = loadedIndividual.firstName?.value.orEmpty()
-        lastNameFlow.value = loadedIndividual.lastName?.value.orEmpty()
-        phoneNumberFlow.value = loadedIndividual.phone?.value.orEmpty()
-        emailFlow.value = loadedIndividual.email?.value.orEmpty()
-        birthDateFlow.value = loadedIndividual.birthDate
-        alarmTimeFlow.value = loadedIndividual.alarmTime
-        individualTypeFlow.value = loadedIndividual.individualType
-        availableFlow.value = loadedIndividual.available
+    private fun Individual.toFormFields(): IndividualEditFormFields = IndividualEditFormFields(
+        firstName = firstName?.value.orEmpty(),
+        lastName = lastName?.value.orEmpty(),
+        phoneNumber = phone?.value.orEmpty(),
+        email = email?.value.orEmpty(),
+        birthDate = birthDate,
+        alarmTime = alarmTime,
+        individualType = individualType,
+        available = available,
+    )
+
+    /**
+     * Current form fields, or null if the form has not loaded yet
+     */
+    private fun currentFormFields(): IndividualEditFormFields? {
+        return (uiStateMutableFlow.value as? IndividualEditUiState.Ready)?.formFields
+    }
+
+    /**
+     * Updates the form fields synchronously (must stay synchronous so text fields do not lose characters or jump the cursor)
+     */
+    private fun updateFormFields(block: (IndividualEditFormFields) -> IndividualEditFormFields) {
+        uiStateMutableFlow.update { uiState ->
+            if (uiState is IndividualEditUiState.Ready) uiState.copy(formFields = block(uiState.formFields)) else uiState
+        }
     }
 
     fun onFirstNameChange(value: String) {
-        firstNameFlow.value = value
-        firstNameErrorFlow.value = null
+        updateFormFields { it.copy(firstName = value, firstNameError = null) }
     }
 
     fun onLastNameChange(value: String) {
-        lastNameFlow.value = value
+        updateFormFields { it.copy(lastName = value) }
     }
 
     fun onPhoneChange(value: String) {
-        phoneNumberFlow.value = value
+        updateFormFields { it.copy(phoneNumber = value) }
     }
 
     fun onEmailChange(value: String) {
-        emailFlow.value = value
-        emailErrorFlow.value = null
+        updateFormFields { it.copy(email = value, emailError = null) }
     }
 
     fun onBirthDateClick() {
         showBirthDate()
-        birthDateErrorFlow.value = null
+        updateFormFields { it.copy(birthDateError = null) }
     }
 
     fun onAlarmTimeClick() {
@@ -131,12 +115,11 @@ class IndividualEditViewModel(
     }
 
     fun onIndividualTypeChange(value: IndividualType) {
-        individualTypeFlow.value = value
-        individualTypeErrorFlow.value = null
+        updateFormFields { it.copy(individualType = value, individualTypeError = null) }
     }
 
     fun onAvailableChange(value: Boolean) {
-        availableFlow.value = value
+        updateFormFields { it.copy(available = value) }
     }
 
     fun onSaveClick() = viewModelScope.launch {
@@ -144,15 +127,17 @@ class IndividualEditViewModel(
             return@launch
         }
 
+        val formFields = currentFormFields() ?: return@launch
+
         individualRepository.saveIndividual(individual.copy(
-            firstName = valueOrNull(firstNameFlow.value)?.let { FirstName(it) },
-            lastName = valueOrNull(lastNameFlow.value)?.let { LastName(it) },
-            phone = valueOrNull(phoneNumberFlow.value)?.let { Phone(it) },
-            email = valueOrNull(emailFlow.value)?.let { Email(it) },
-            birthDate = birthDateFlow.value,
-            alarmTime = alarmTimeFlow.value,
-            individualType = individualTypeFlow.value,
-            available = availableFlow.value,
+            firstName = valueOrNull(formFields.firstName)?.let { FirstName(it) },
+            lastName = valueOrNull(formFields.lastName)?.let { LastName(it) },
+            phone = valueOrNull(formFields.phoneNumber)?.let { Phone(it) },
+            email = valueOrNull(formFields.email)?.let { Email(it) },
+            birthDate = formFields.birthDate,
+            alarmTime = formFields.alarmTime,
+            individualType = formFields.individualType,
+            available = formFields.available,
         ))
 
         navigate(Navigation3Action.Pop())
@@ -164,53 +149,50 @@ class IndividualEditViewModel(
         }
     }
 
-    private fun resetErrors() {
-        firstNameErrorFlow.value = null
-        emailErrorFlow.value = null
-        individualTypeErrorFlow.value = null
-    }
-
+    /**
+     * Sets (or clears) the error on every field
+     *
+     * @return true if all fields are valid
+     */
     private fun validateAllFields(): Boolean {
-        resetErrors()
-        var allFieldsValid = true
+        val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
 
-        if (firstNameFlow.value.isBlank()) {
-            firstNameErrorFlow.value = SharedResources.strings.required
-            allFieldsValid = false
+        updateFormFields { formFields ->
+            formFields.copy(
+                firstNameError = SharedResources.strings.required.takeIf { formFields.firstName.isBlank() },
+                emailError = SharedResources.strings.invalid_email.takeIf {
+                    formFields.email.isNotBlank() && !EmailUtil.isValidEmailAddress(formFields.email)
+                },
+                birthDateError = SharedResources.strings.invalid_birth_date.takeIf {
+                    formFields.birthDate != null && formFields.birthDate >= today
+                },
+                individualTypeError = SharedResources.strings.required.takeIf {
+                    formFields.individualType == IndividualType.CHILD && formFields.lastName.isEmpty()
+                },
+            )
         }
 
-        if (emailFlow.value.isNotBlank() && !EmailUtil.isValidEmailAddress(emailFlow.value)) {
-            emailErrorFlow.value = SharedResources.strings.invalid_email
-            allFieldsValid = false
-        }
-
-        val birthDate = birthDateFlow.value
-        if (birthDate != null && birthDate >= Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date) {
-            birthDateErrorFlow.value = SharedResources.strings.invalid_birth_date
-            return false
-        }
-
-        if (individualTypeFlow.value == IndividualType.CHILD && lastNameFlow.value.isEmpty()) {
-            individualTypeErrorFlow.value = SharedResources.strings.required
-            return false
-        }
-
-        return allFieldsValid
+        val formFields = currentFormFields() ?: return false
+        return listOfNotNull(
+            formFields.firstNameError,
+            formFields.emailError,
+            formFields.birthDateError,
+            formFields.individualTypeError,
+        ).isEmpty()
     }
 
-    @OptIn(ExperimentalMaterial3Api::class)
     private fun showBirthDate() {
         val todayMs = Clock.System.now().toEpochMilliseconds()
 
         dialogUiStateMutableFlow.value = DatePickerDialogUiState(
-            localDate = birthDateFlow.value,
+            localDate = currentFormFields()?.birthDate,
             selectableDates = object : SelectableDates {
                 override fun isSelectableDate(utcTimeMillis: Long): Boolean {
                     return utcTimeMillis < todayMs
                 }
             },
-            onConfirm = {
-                birthDateFlow.value = it
+            onConfirm = { birthDate ->
+                updateFormFields { it.copy(birthDate = birthDate) }
                 dismissDialog(dialogUiStateMutableFlow)
             },
             onDismiss = { dismissDialog(dialogUiStateMutableFlow) },
@@ -220,9 +202,9 @@ class IndividualEditViewModel(
 
     private fun showAlarmTime() {
         dialogUiStateMutableFlow.value = TimePickerDialogUiState(
-            localTime = alarmTimeFlow.value ?: Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time,
-            onConfirm = {
-                alarmTimeFlow.value = it
+            localTime = currentFormFields()?.alarmTime ?: Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time,
+            onConfirm = { alarmTime ->
+                updateFormFields { it.copy(alarmTime = alarmTime) }
                 dismissDialog(dialogUiStateMutableFlow)
             },
             onDismiss = { dismissDialog(dialogUiStateMutableFlow) },
@@ -237,16 +219,16 @@ sealed interface IndividualEditUiState {
 }
 
 data class IndividualEditFormFields(
-    val firstNameFlow: MutableStateFlow<String>,
-    val firstNameErrorFlow: MutableStateFlow<StringResource?>,
-    val lastNameFlow: MutableStateFlow<String>,
-    val phoneNumberFlow: MutableStateFlow<String>,
-    val emailFlow: MutableStateFlow<String>,
-    val emailErrorFlow: MutableStateFlow<StringResource?>,
-    val birthDateFlow: MutableStateFlow<LocalDate?>,
-    val birthDateErrorFlow: MutableStateFlow<StringResource?>,
-    val alarmTimeFlow: MutableStateFlow<LocalTime?>,
-    val individualTypeFlow: MutableStateFlow<IndividualType>,
-    val individualTypeErrorFlow: MutableStateFlow<StringResource?>,
-    val availableFlow: MutableStateFlow<Boolean>,
+    val firstName: String = "",
+    val firstNameError: StringResource? = null,
+    val lastName: String = "",
+    val phoneNumber: String = "",
+    val email: String = "",
+    val emailError: StringResource? = null,
+    val birthDate: LocalDate? = null,
+    val birthDateError: StringResource? = null,
+    val alarmTime: LocalTime? = null,
+    val individualType: IndividualType = IndividualType.UNKNOWN,
+    val individualTypeError: StringResource? = null,
+    val available: Boolean = false,
 )
