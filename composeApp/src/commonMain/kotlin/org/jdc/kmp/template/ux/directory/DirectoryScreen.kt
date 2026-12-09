@@ -56,7 +56,7 @@ fun DirectoryScreen(
         onNavigationClick = { navigator.pop() },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { viewModel.onNewClick() },
+                onClick = { viewModel.onNewClick() }
             ) {
                 Icon(AppIcons.Rounded.Add, contentDescription = stringResource(SharedResources.strings.add))
             }
@@ -88,7 +88,7 @@ private fun DirectoryContent(
             ListItem(
                 headlineContent = { Text(individual.getFullName()) },
                 Modifier
-                    .clickable { onIndividualClick(individual.individualId) },
+                    .clickable { onIndividualClick(individual.individualId) }
             )
         }
     }

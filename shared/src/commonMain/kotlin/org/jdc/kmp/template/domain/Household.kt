@@ -1,11 +1,11 @@
 package org.jdc.kmp.template.domain
 
 import kotlin.time.Clock
+import kotlin.uuid.Uuid
 import org.jdc.kmp.template.domain.inline.CreatedTime
 import org.jdc.kmp.template.domain.inline.HouseholdId
 import org.jdc.kmp.template.domain.inline.LastModifiedTime
 import org.jdc.kmp.template.domain.inline.LastName
-import kotlin.uuid.Uuid
 
 data class Household(
     val id: HouseholdId = HouseholdId(Uuid.random().toString()),

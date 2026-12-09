@@ -12,6 +12,8 @@ All commands use the Gradle wrapper from the repo root:
 ./gradlew test                               # Run unit tests for all variants
 ./gradlew allTests                           # Run tests for all targets with aggregated report
 ./gradlew connectedDebugAndroidTest          # Run Android instrumentation tests
+./gradlew checkAll                           # Run before a PR / commit: detektAll + lint + unit tests (Kover verify)
+./gradlew detektAll                          # Detekt on every module, plain + type-resolved
 ./gradlew detekt                             # Kotlin static analysis
 ./gradlew lint                               # Android lint
 ./gradlew koverHtmlReport                    # Generate HTML coverage report

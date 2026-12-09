@@ -20,7 +20,7 @@ import platform.Foundation.NSUserDomainMask
 actual val databaseBuilderModule = module {
     single<RoomDatabase.Builder<MainDatabase>> {
         Room.databaseBuilder<MainDatabase>(
-            name = documentDirectoryPath() + "/${MainDatabase.DATABASE_NAME}",
+            name = documentDirectoryPath() + "/${MainDatabase.DATABASE_NAME}"
         )
     }
 }
@@ -48,7 +48,7 @@ actual val coroutineModule = module {
         AppCoroutineDispatchers(
             default = Dispatchers.Default,
             io = Dispatchers.IO,
-            main = Dispatchers.Main,
+            main = Dispatchers.Main
         )
     }
 }
@@ -64,7 +64,7 @@ private fun documentDirectoryPath(): String {
         inDomain = NSUserDomainMask,
         appropriateForURL = null,
         create = true,
-        error = null,
+        error = null
     )
     return requireNotNull(documentDirectory?.path) { "Unable to locate iOS document directory" }
 }

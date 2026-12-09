@@ -1,6 +1,7 @@
 package org.jdc.kmp.template.domain
 
 import kotlin.time.Clock
+import kotlin.uuid.Uuid
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import org.jdc.kmp.template.domain.inline.CreatedTime
@@ -12,7 +13,6 @@ import org.jdc.kmp.template.domain.inline.LastModifiedTime
 import org.jdc.kmp.template.domain.inline.LastName
 import org.jdc.kmp.template.domain.inline.Phone
 import org.jdc.kmp.template.domain.type.IndividualType
-import kotlin.uuid.Uuid
 
 data class Individual(
     val id: IndividualId = IndividualId(Uuid.random().toString()),

@@ -72,7 +72,7 @@ sealed interface IndividualUiState {
     data object Loading : IndividualUiState
 
     data class Ready(
-        val individual: Individual,
+        val individual: Individual
     ) : IndividualUiState
 
     data object Empty : IndividualUiState

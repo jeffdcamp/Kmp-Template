@@ -44,7 +44,7 @@ class SettingsViewModel(
             range = range,
             dynamicTheme = dynamicTheme,
             showDynamicTheme = supportsDynamicTheme,
-            sortByLastName = sortByLastName,
+            sortByLastName = sortByLastName
         )
     }.stateInDefault(viewModelScope, SettingsUiState.Loading)
 
@@ -86,7 +86,7 @@ class SettingsViewModel(
             initialSelectedOption = currentValue,
             onConfirm = { setRange(it) },
             onDismiss = { dismissDialog(dialogUiStateMutableFlow) },
-            onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) },
+            onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) }
         )
     }
 
@@ -130,6 +130,6 @@ sealed interface SettingsUiState {
         val range: String,
         val dynamicTheme: Boolean,
         val showDynamicTheme: Boolean,
-        val sortByLastName: Boolean,
+        val sortByLastName: Boolean
     ) : SettingsUiState
 }

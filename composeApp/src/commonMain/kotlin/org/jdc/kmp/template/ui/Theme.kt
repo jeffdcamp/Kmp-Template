@@ -278,7 +278,7 @@ object AppTheme {
 fun AppTheme(
     darkTheme: Boolean,
 //    dynamicTheme: Boolean = false,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
 //    val colorScheme = when {
 //        dynamicTheme -> {
@@ -292,21 +292,21 @@ fun AppTheme(
     val extendedAppColors = if (darkTheme) extendedDark else extendedLight
 
     CompositionLocalProvider(
-        LocalAppColors provides extendedAppColors,
+        LocalAppColors provides extendedAppColors
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            content = content,
+            content = content
         )
     }
 }
 
-//fun isContrastAvailable(): Boolean {
+// fun isContrastAvailable(): Boolean {
 //    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-//}
+// }
 
-//@Composable
-//private fun selectSchemeForContrast(isDark: Boolean): ColorScheme {
+// @Composable
+// private fun selectSchemeForContrast(isDark: Boolean): ColorScheme {
 //    val context = LocalContext.current
 //    var colorScheme = if (isDark) darkScheme else lightScheme
 //    val isPreview = LocalInspectionMode.current // TODO(b/336693596): UIModeManager is not yet supported in preview
@@ -325,7 +325,7 @@ fun AppTheme(
 //    } else {
 //        colorScheme
 //    }
-//}
+// }
 
 private val LocalAppColors = staticCompositionLocalOf<ExtendedColorScheme> {
     error("No AppColorPalette provided")
@@ -334,7 +334,7 @@ private val LocalAppColors = staticCompositionLocalOf<ExtendedColorScheme> {
 @Immutable
 data class ExtendedColorScheme(
     val customColorA: ColorFamily,
-    val customColorB: ColorFamily,
+    val customColorB: ColorFamily
 )
 
 @Immutable
@@ -342,11 +342,14 @@ data class ColorFamily(
     val color: Color,
     val onColor: Color,
     val colorContainer: Color,
-    val onColorContainer: Color,
+    val onColorContainer: Color
 )
 
 val unspecifiedScheme = ColorFamily(
-    Color.Unspecified, Color.Unspecified, Color.Unspecified, Color.Unspecified
+    Color.Unspecified,
+    Color.Unspecified,
+    Color.Unspecified,
+    Color.Unspecified
 )
 
 private val lightScheme = lightColorScheme(
@@ -384,7 +387,7 @@ private val lightScheme = lightColorScheme(
     surfaceContainerLow = surfaceContainerLowLight,
     surfaceContainer = surfaceContainerLight,
     surfaceContainerHigh = surfaceContainerHighLight,
-    surfaceContainerHighest = surfaceContainerHighestLight,
+    surfaceContainerHighest = surfaceContainerHighestLight
 )
 
 private val darkScheme = darkColorScheme(
@@ -422,7 +425,7 @@ private val darkScheme = darkColorScheme(
     surfaceContainerLow = surfaceContainerLowDark,
     surfaceContainer = surfaceContainerDark,
     surfaceContainerHigh = surfaceContainerHighDark,
-    surfaceContainerHighest = surfaceContainerHighestDark,
+    surfaceContainerHighest = surfaceContainerHighestDark
 )
 
 private val mediumContrastLightColorScheme = lightColorScheme(
@@ -460,7 +463,7 @@ private val mediumContrastLightColorScheme = lightColorScheme(
     surfaceContainerLow = surfaceContainerLowLightMediumContrast,
     surfaceContainer = surfaceContainerLightMediumContrast,
     surfaceContainerHigh = surfaceContainerHighLightMediumContrast,
-    surfaceContainerHighest = surfaceContainerHighestLightMediumContrast,
+    surfaceContainerHighest = surfaceContainerHighestLightMediumContrast
 )
 
 private val highContrastLightColorScheme = lightColorScheme(
@@ -498,7 +501,7 @@ private val highContrastLightColorScheme = lightColorScheme(
     surfaceContainerLow = surfaceContainerLowLightHighContrast,
     surfaceContainer = surfaceContainerLightHighContrast,
     surfaceContainerHigh = surfaceContainerHighLightHighContrast,
-    surfaceContainerHighest = surfaceContainerHighestLightHighContrast,
+    surfaceContainerHighest = surfaceContainerHighestLightHighContrast
 )
 
 private val mediumContrastDarkColorScheme = darkColorScheme(
@@ -536,7 +539,7 @@ private val mediumContrastDarkColorScheme = darkColorScheme(
     surfaceContainerLow = surfaceContainerLowDarkMediumContrast,
     surfaceContainer = surfaceContainerDarkMediumContrast,
     surfaceContainerHigh = surfaceContainerHighDarkMediumContrast,
-    surfaceContainerHighest = surfaceContainerHighestDarkMediumContrast,
+    surfaceContainerHighest = surfaceContainerHighestDarkMediumContrast
 )
 
 private val highContrastDarkColorScheme = darkColorScheme(
@@ -574,7 +577,7 @@ private val highContrastDarkColorScheme = darkColorScheme(
     surfaceContainerLow = surfaceContainerLowDarkHighContrast,
     surfaceContainer = surfaceContainerDarkHighContrast,
     surfaceContainerHigh = surfaceContainerHighDarkHighContrast,
-    surfaceContainerHighest = surfaceContainerHighestDarkHighContrast,
+    surfaceContainerHighest = surfaceContainerHighestDarkHighContrast
 )
 
 val extendedLight = ExtendedColorScheme(
@@ -582,14 +585,14 @@ val extendedLight = ExtendedColorScheme(
         customColorALight,
         onCustomColorALight,
         customColorAContainerLight,
-        onCustomColorAContainerLight,
+        onCustomColorAContainerLight
     ),
     customColorB = ColorFamily(
         customColorBLight,
         onCustomColorBLight,
         customColorBContainerLight,
-        onCustomColorBContainerLight,
-    ),
+        onCustomColorBContainerLight
+    )
 )
 
 val extendedDark = ExtendedColorScheme(
@@ -597,14 +600,14 @@ val extendedDark = ExtendedColorScheme(
         customColorADark,
         onCustomColorADark,
         customColorAContainerDark,
-        onCustomColorAContainerDark,
+        onCustomColorAContainerDark
     ),
     customColorB = ColorFamily(
         customColorBDark,
         onCustomColorBDark,
         customColorBContainerDark,
-        onCustomColorBContainerDark,
-    ),
+        onCustomColorBContainerDark
+    )
 )
 
 val extendedLightMediumContrast = ExtendedColorScheme(
@@ -612,14 +615,14 @@ val extendedLightMediumContrast = ExtendedColorScheme(
         customColorALightMediumContrast,
         onCustomColorALightMediumContrast,
         customColorAContainerLightMediumContrast,
-        onCustomColorAContainerLightMediumContrast,
+        onCustomColorAContainerLightMediumContrast
     ),
     customColorB = ColorFamily(
         customColorBLightMediumContrast,
         onCustomColorBLightMediumContrast,
         customColorBContainerLightMediumContrast,
-        onCustomColorBContainerLightMediumContrast,
-    ),
+        onCustomColorBContainerLightMediumContrast
+    )
 )
 
 val extendedLightHighContrast = ExtendedColorScheme(
@@ -627,14 +630,14 @@ val extendedLightHighContrast = ExtendedColorScheme(
         customColorALightHighContrast,
         onCustomColorALightHighContrast,
         customColorAContainerLightHighContrast,
-        onCustomColorAContainerLightHighContrast,
+        onCustomColorAContainerLightHighContrast
     ),
     customColorB = ColorFamily(
         customColorBLightHighContrast,
         onCustomColorBLightHighContrast,
         customColorBContainerLightHighContrast,
-        onCustomColorBContainerLightHighContrast,
-    ),
+        onCustomColorBContainerLightHighContrast
+    )
 )
 
 val extendedDarkMediumContrast = ExtendedColorScheme(
@@ -642,14 +645,14 @@ val extendedDarkMediumContrast = ExtendedColorScheme(
         customColorADarkMediumContrast,
         onCustomColorADarkMediumContrast,
         customColorAContainerDarkMediumContrast,
-        onCustomColorAContainerDarkMediumContrast,
+        onCustomColorAContainerDarkMediumContrast
     ),
     customColorB = ColorFamily(
         customColorBDarkMediumContrast,
         onCustomColorBDarkMediumContrast,
         customColorBContainerDarkMediumContrast,
-        onCustomColorBContainerDarkMediumContrast,
-    ),
+        onCustomColorBContainerDarkMediumContrast
+    )
 )
 
 val extendedDarkHighContrast = ExtendedColorScheme(
@@ -657,12 +660,12 @@ val extendedDarkHighContrast = ExtendedColorScheme(
         customColorADarkHighContrast,
         onCustomColorADarkHighContrast,
         customColorAContainerDarkHighContrast,
-        onCustomColorAContainerDarkHighContrast,
+        onCustomColorAContainerDarkHighContrast
     ),
     customColorB = ColorFamily(
         customColorBDarkHighContrast,
         onCustomColorBDarkHighContrast,
         customColorBContainerDarkHighContrast,
-        onCustomColorBContainerDarkHighContrast,
-    ),
+        onCustomColorBContainerDarkHighContrast
+    )
 )

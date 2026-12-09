@@ -10,20 +10,20 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import co.touchlab.kermit.Logger
+import kotlin.uuid.Uuid
 import okio.Path.Companion.toPath
 import org.dbtools.kmp.commons.ext.enumValueOfOrDefault
 import org.jdc.kmp.template.domain.type.DisplayThemeType
 import org.jdc.kmp.template.model.datastore.migration.DevicePreferenceMigration2
 import org.jdc.kmp.template.model.datastore.migration.DevicePreferenceMigration3
 import org.jdc.kmp.template.model.datastore.migration.PreferenceMigrations
-import kotlin.uuid.Uuid
 
 class DevicePreferenceDataSource(
     deviceDataStore: DeviceDataStore
 ) {
     private val dataStore: DataStore<Preferences> = deviceDataStore.datastore
 
-    val themePref: DatastorePrefItem<DisplayThemeType> = DatastorePrefItem.createEnum(dataStore, Keys.THEME) {  enumValueOfOrDefault<DisplayThemeType>(it, DisplayThemeType.SYSTEM_DEFAULT) }
+    val themePref: DatastorePrefItem<DisplayThemeType> = DatastorePrefItem.createEnum(dataStore, Keys.THEME) { enumValueOfOrDefault<DisplayThemeType>(it, DisplayThemeType.SYSTEM_DEFAULT) }
     val dynamicThemePref: DatastorePrefItem<Boolean> = DatastorePrefItem.create(dataStore, Keys.DYNAMIC_THEME, false)
     val lastInstalledVersionCodePref: DatastorePrefItem<Int> = DatastorePrefItem.create(dataStore, Keys.LAST_INSTALLED_VERSION_CODE, 0)
     val rangePref: DatastorePrefItem<Int> = DatastorePrefItem.create(dataStore, Keys.RANGE, 1)

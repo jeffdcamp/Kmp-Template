@@ -50,7 +50,7 @@ fun MainAppScaffoldWithNavBar(
     contentWindowInsets: WindowInsets = WindowInsets(0, 0, 0, 0), // required when using enableEdgeToEdge
     topAppBarColors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
     scaffoldContainerColor: Color = MaterialTheme.colorScheme.background,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     MainAppScaffoldWithNavBar(
         navigator = navigator,
@@ -86,7 +86,7 @@ fun MainAppScaffoldWithNavBar(
     contentWindowInsets: WindowInsets = WindowInsets(0, 0, 0, 0), // required when using enableEdgeToEdge
     topAppBarColors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
     scaffoldContainerColor: Color = MaterialTheme.colorScheme.background,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     when {
         hideNavigation -> {
@@ -115,7 +115,7 @@ fun MainAppScaffoldWithNavBar(
                             selected = isSelected,
                             icon = { Icon(imageVector = imageVector, contentDescription = null) },
                             label = { Text(stringResource(navBarItem.label)) },
-                            onClick = { navigator.navigateTopLevel(navBarItem.route, reselected = isSelected) },
+                            onClick = { navigator.navigateTopLevel(navBarItem.route, reselected = isSelected) }
                         )
                     }
                 }
@@ -153,7 +153,7 @@ private fun AppScaffold(
     contentWindowInsets: WindowInsets = WindowInsets(0, 0, 0, 0), // required when using enableEdgeToEdge
     topAppBarColors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
     scaffoldContainerColor: Color = MaterialTheme.colorScheme.background,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val appScaffoldModifier = modifier
@@ -196,7 +196,6 @@ private fun AppScaffold(
         }
     }
 }
-
 
 @Composable
 private fun getNavigationSuiteType(windowSize: DpSize): NavigationSuiteType {

@@ -13,8 +13,6 @@ import org.dbtools.kmp.commons.compose.navigation3.rememberNavigationState
 import org.dbtools.kmp.commons.compose.navigation3.toEntries
 import org.jdc.kmp.template.ux.about.AboutRoute
 import org.jdc.kmp.template.ux.about.AboutScreen
-import org.jdc.kmp.template.ux.settings.SettingsRoute
-import org.jdc.kmp.template.ux.settings.SettingsScreen
 import org.jdc.kmp.template.ux.directory.DirectoryRoute
 import org.jdc.kmp.template.ux.directory.DirectoryScreen
 import org.jdc.kmp.template.ux.directory.DirectoryViewModel
@@ -24,6 +22,8 @@ import org.jdc.kmp.template.ux.individual.IndividualViewModel
 import org.jdc.kmp.template.ux.individualedit.IndividualEditRoute
 import org.jdc.kmp.template.ux.individualedit.IndividualEditScreen
 import org.jdc.kmp.template.ux.individualedit.IndividualEditViewModel
+import org.jdc.kmp.template.ux.settings.SettingsRoute
+import org.jdc.kmp.template.ux.settings.SettingsScreen
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 

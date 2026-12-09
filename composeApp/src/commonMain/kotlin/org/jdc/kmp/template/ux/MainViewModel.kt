@@ -48,7 +48,7 @@ sealed interface MainUiState {
     data object Loading : MainUiState
 
     data class Ready(
-        val selectedAppTheme: SelectedAppTheme,
+        val selectedAppTheme: SelectedAppTheme
     ) : MainUiState
 }
 

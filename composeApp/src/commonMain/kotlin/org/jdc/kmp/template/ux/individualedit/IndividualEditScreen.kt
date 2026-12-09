@@ -47,7 +47,7 @@ fun IndividualEditScreen(
     val uiState by viewModel.uiStateFlow.collectAsState()
 
     val appBarMenuItems = listOf(
-        AppBarMenuItem.Text({ stringResource(SharedResources.strings.save) }) { viewModel.onSaveClick() },
+        AppBarMenuItem.Text({ stringResource(SharedResources.strings.save) }) { viewModel.onSaveClick() }
     )
 
     MainAppScaffoldWithNavBar(

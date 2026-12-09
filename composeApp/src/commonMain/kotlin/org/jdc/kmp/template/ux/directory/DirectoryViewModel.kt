@@ -42,7 +42,7 @@ sealed interface DirectoryUiState {
     data object Loading : DirectoryUiState
 
     data class Ready(
-        val directoryList: List<DirectoryItemEntityView>,
+        val directoryList: List<DirectoryItemEntityView>
     ) : DirectoryUiState
 
     data object Empty : DirectoryUiState

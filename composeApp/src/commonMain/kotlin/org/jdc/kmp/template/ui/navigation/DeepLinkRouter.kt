@@ -11,7 +11,7 @@ object DeepLinkRouter : BaseDeepLinkRouter() {
     override fun getMatchers(): List<RouteMatcher<out NavKey>> = listOf(
         DirectoryRouteMatcher,
         IndividualRouteMatcher,
-        IndividualEditRouteMatcher,
+        IndividualEditRouteMatcher
     )
 }
 

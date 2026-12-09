@@ -10,7 +10,7 @@ import org.jdc.kmp.template.domain.inline.IndividualId
 @Serializable
 data class IndividualRoute(
     val individualId: IndividualId
-): NavKey
+) : NavKey
 
 object IndividualRouteMatcher : RouteMatcher<IndividualRoute>("/individual".toUri()) {
     override fun matchesKey(route: NavKey) = route is IndividualRoute

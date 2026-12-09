@@ -19,7 +19,7 @@ actual val databaseBuilderModule = module {
         val dbFile = appContext.getDatabasePath(MainDatabase.DATABASE_NAME)
         Room.databaseBuilder<MainDatabase>(
             context = appContext,
-            name = dbFile.absolutePath,
+            name = dbFile.absolutePath
         )
     }
 }
@@ -47,7 +47,7 @@ actual val coroutineModule = module {
         AppCoroutineDispatchers(
             default = Dispatchers.Default,
             io = Dispatchers.Default,
-            main = Dispatchers.Main,
+            main = Dispatchers.Main
         )
     }
 }

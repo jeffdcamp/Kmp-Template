@@ -8,12 +8,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.dbtools.kmp.commons.ext.mapDistinct
 
-interface DatastorePrefItem<T: Any?> {
+interface DatastorePrefItem<T : Any?> {
     val flow: Flow<T>
     suspend fun setValue(value: T)
 
     companion object {
-        fun <T: Any?> create(dataStore: DataStore<Preferences>, preferenceKey: Preferences.Key<T>, defaultValue: T): DatastorePrefItem<T> {
+        fun <T : Any?> create(dataStore: DataStore<Preferences>, preferenceKey: Preferences.Key<T>, defaultValue: T): DatastorePrefItem<T> {
             return DefaultDatastorePrefItem(dataStore, preferenceKey, defaultValue)
         }
 
@@ -21,7 +21,7 @@ interface DatastorePrefItem<T: Any?> {
             return DatastorePrefEnumItem(dataStore, preferenceKey, preferenceKeyToEnum)
         }
 
-        fun <PREF_T, VALUE_CLASS_T: Any?> createValueClass(
+        fun <PREF_T, VALUE_CLASS_T : Any?> createValueClass(
             dataStore: DataStore<Preferences>,
             preferenceKey: Preferences.Key<PREF_T>,
             prefValueToValueClass: (PREF_T) -> VALUE_CLASS_T,
@@ -31,16 +31,16 @@ interface DatastorePrefItem<T: Any?> {
             return DatastorePrefValueClass(dataStore, preferenceKey, prefValueToValueClass, valueClassToPrefValue, defaultValue)
         }
 
-        fun <T: Any?> createCustom(dataStore: DataStore<Preferences>, read: (Preferences) -> T, write: (MutablePreferences, T) -> Unit): DatastorePrefItem<T> {
+        fun <T : Any?> createCustom(dataStore: DataStore<Preferences>, read: (Preferences) -> T, write: (MutablePreferences, T) -> Unit): DatastorePrefItem<T> {
             return DatastorePrefCustomItem(dataStore, read, write)
         }
     }
 }
 
-class DefaultDatastorePrefItem<T: Any?>(
+class DefaultDatastorePrefItem<T : Any?>(
     private val dataStore: DataStore<Preferences>,
     private val preferenceKey: Preferences.Key<T>,
-    private val defaultValue: T
+    defaultValue: T
 ) : DatastorePrefItem<T> {
     override val flow: Flow<T> = dataStore.data.mapDistinct { preferences -> preferences[preferenceKey] ?: defaultValue }
     override suspend fun setValue(value: T) {
@@ -48,12 +48,12 @@ class DefaultDatastorePrefItem<T: Any?>(
     }
 }
 
-class DatastorePrefValueClass<PREF_T, VALUE_CLASS_T: Any?>(
+class DatastorePrefValueClass<PREF_T, VALUE_CLASS_T : Any?>(
     private val dataStore: DataStore<Preferences>,
     private val preferenceKey: Preferences.Key<PREF_T>,
-    private val prefValueToValueClass: (PREF_T) -> VALUE_CLASS_T,
+    prefValueToValueClass: (PREF_T) -> VALUE_CLASS_T,
     private val valueClassToPrefValue: (VALUE_CLASS_T) -> PREF_T?,
-    private val defaultValue: VALUE_CLASS_T
+    defaultValue: VALUE_CLASS_T
 ) : DatastorePrefItem<VALUE_CLASS_T> {
     override val flow: Flow<VALUE_CLASS_T> = dataStore.data.mapDistinct { preferences -> preferences[preferenceKey]?.let { prefValueToValueClass(it) } ?: defaultValue }
     override suspend fun setValue(value: VALUE_CLASS_T) {
@@ -78,7 +78,7 @@ class DatastorePrefEnumItem<T : Enum<T>>(
     }
 }
 
-class DatastorePrefCustomItem<T: Any?>(
+class DatastorePrefCustomItem<T : Any?>(
     private val dataStore: DataStore<Preferences>,
     val read: (Preferences) -> T,
     val write: (MutablePreferences, T) -> Unit

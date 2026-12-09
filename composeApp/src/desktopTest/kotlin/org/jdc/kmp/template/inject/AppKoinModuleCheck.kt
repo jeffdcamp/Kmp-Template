@@ -6,6 +6,8 @@ import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.ext.list.modifierprovider.withoutAbstractModifier
 import com.lemonappdev.konsist.api.ext.list.withAllParentsOf
 import com.lemonappdev.konsist.api.verify.assertTrue
+import kotlin.reflect.KClass
+import kotlin.test.Test
 import kotlinx.coroutines.CoroutineDispatcher
 import org.jdc.kmp.template.ux.individual.IndividualRoute
 import org.jdc.kmp.template.ux.individualedit.IndividualEditRoute
@@ -16,8 +18,6 @@ import org.koin.core.module.Module
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import org.koin.test.verify.verify
-import kotlin.reflect.KClass
-import kotlin.test.Test
 
 class AppKoinModuleCheck {
 
@@ -30,7 +30,7 @@ class AppKoinModuleCheck {
 
             // Route items that are supplied by koinViewModel<XxxViewModel> { parametersOf(key) }
             IndividualRoute::class,
-            IndividualEditRoute::class,
+            IndividualEditRoute::class
         )
 
         // Add Android types when available (not available on desktop/JVM)
@@ -87,7 +87,7 @@ class AppKoinModuleCheck {
             .flatMap { module ->
                 module.mappings.values // Get all BeanDefinitions
             }
-            .map { instanceFactory : InstanceFactory<*> ->
+            .map { instanceFactory: InstanceFactory<*> ->
                 // Extract the KClass simple name
                 instanceFactory.beanDefinition.primaryType.simpleName.orEmpty()
             }

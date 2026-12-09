@@ -1,5 +1,5 @@
-import platform.UIKit.UIDevice
 import kotlin.experimental.ExperimentalNativeApi
+import platform.UIKit.UIDevice
 
 @OptIn(ExperimentalNativeApi::class)
 actual fun isDebugMode(): Boolean = kotlin.native.Platform.isDebugBinary

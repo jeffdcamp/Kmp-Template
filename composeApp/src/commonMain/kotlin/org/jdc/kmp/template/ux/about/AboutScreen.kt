@@ -34,7 +34,7 @@ fun AboutScreen(
     val uiState by viewModel.uiStateFlow.collectAsState()
 
     val appBarMenuItems = listOf(
-        AppBarMenuItem.OverflowMenuItem({ stringResource(SharedResources.strings.acknowledgments) } ) { viewModel.onLicensesClick() }
+        AppBarMenuItem.OverflowMenuItem({ stringResource(SharedResources.strings.acknowledgments) }) { viewModel.onLicensesClick() }
     )
 
     MainAppScaffoldWithNavBar(
@@ -49,9 +49,8 @@ fun AboutScreen(
             is AboutUiState.Ready -> {
                 AboutScreenContent(
                     uiState = uiState,
-                    createSampleData = { viewModel.createSampleData() },
+                    createSampleData = { viewModel.createSampleData() }
                 )
-
             }
         }
     }
@@ -62,13 +61,13 @@ fun AboutScreen(
 @Composable
 private fun AboutScreenContent(
     uiState: AboutUiState.Ready,
-    createSampleData: () -> Unit,
+    createSampleData: () -> Unit
 ) {
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
     ) {
         ApplicationAboutTitle()
 
@@ -104,7 +103,8 @@ private fun RestServicesStatus(restServicesEnabled: Boolean) {
 private fun TestButton(text: String, block: () -> Unit) {
     Button(
         modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
-        onClick = { block() }) {
+        onClick = { block() }
+    ) {
         Text(text)
     }
 }

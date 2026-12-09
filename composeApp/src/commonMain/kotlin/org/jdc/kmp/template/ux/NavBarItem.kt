@@ -16,7 +16,7 @@ enum class NavBarItem(
     val unselectedImageVector: ImageVector,
     val selectedImageVector: ImageVector,
     val route: NavKey,
-    val label: StringResource,
+    val label: StringResource
 ) {
     PEOPLE(AppIcons.Rounded.Group, AppIcons.Filled.Group, DirectoryRoute, SharedResources.strings.people),
     ABOUT(AppIcons.Rounded.Info, AppIcons.Filled.Info, AboutRoute, SharedResources.strings.about);

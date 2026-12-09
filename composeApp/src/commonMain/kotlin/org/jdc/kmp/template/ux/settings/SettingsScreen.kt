@@ -33,7 +33,7 @@ fun SettingsScreen(
         hideNavigation = true,
         onNavigationClick = { navigator.pop() },
         topAppBarColors = SettingsUiUtil.topAppBarColors(),
-        scaffoldContainerColor = SettingsUiUtil.scaffoldContainerColor(),
+        scaffoldContainerColor = SettingsUiUtil.scaffoldContainerColor()
     ) {
         when (val uiState = uiState) {
             SettingsUiState.Loading -> {}
@@ -61,7 +61,7 @@ private fun SettingsContent(
     setSortByLastName: (Boolean) -> Unit,
     setDynamicTheme: (Boolean) -> Unit,
     onRangeClick: () -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
     Column(

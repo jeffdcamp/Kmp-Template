@@ -7,23 +7,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import okio.FileSystem
 import org.dbtools.kmp.commons.compose.navigation3.ViewModelNavigation3
 import org.dbtools.kmp.commons.compose.navigation3.ViewModelNavigation3Impl
 import org.dbtools.kmp.commons.ext.stateInDefault
 import org.jdc.kmp.template.domain.usecase.CreateIndividualTestDataUseCase
-import org.jdc.kmp.template.model.repository.IndividualRepository
 
 @Suppress("LongParameterList")
 class AboutViewModel(
-    private val individualRepository: IndividualRepository,
 //    private val colorService: ColorService,
 //    private val workScheduler: WorkScheduler,
 //    private val remoteConfig: RemoteConfig,
 //    private val devicePreferenceDataSource: DevicePreferenceDataSource,
-    private val createIndividualTestDataUseCase: CreateIndividualTestDataUseCase,
+    private val createIndividualTestDataUseCase: CreateIndividualTestDataUseCase
 //    private val createIndividualLargeTestDataUseCase: CreateIndividualLargeTestDataUseCase,
-    private val fileSystem: FileSystem
 ) : ViewModel(), ViewModelNavigation3 by ViewModelNavigation3Impl() {
 
     private val resetServiceEnabledFlow: Flow<Boolean> = flowOf(true) // flowOf(remoteConfig.isColorServiceEnabled())
@@ -155,9 +151,9 @@ class AboutViewModel(
     }
 }
 
-sealed class AboutUiState {
-    object Loading : AboutUiState()
+sealed interface AboutUiState {
+    object Loading : AboutUiState
     data class Ready(
-        val resetServiceEnabled: Boolean,
-    ): AboutUiState()
+        val resetServiceEnabled: Boolean
+    ) : AboutUiState
 }

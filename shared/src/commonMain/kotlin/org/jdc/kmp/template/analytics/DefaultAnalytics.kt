@@ -2,14 +2,14 @@ package org.jdc.kmp.template.analytics
 
 import co.touchlab.kermit.Logger
 import isDebugMode
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Instant
 import org.dbtools.kmp.commons.analytics.AnalyticError
 import org.dbtools.kmp.commons.analytics.AnalyticEvent
 import org.dbtools.kmp.commons.analytics.AnalyticScreen
 import org.dbtools.kmp.commons.analytics.AppAnalytics
 import org.dbtools.kmp.commons.analytics.TestStrategy
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.hours
-import kotlin.time.Instant
 
 /**
  * DebugView for Firebase Analytics (https://firebase.google.com/docs/analytics/debugview)
@@ -75,7 +75,7 @@ class DefaultAnalytics : Analytics {
 
     private fun updateFirebaseUserProperties() {
 //        firebaseAnalytics?.apply {
-////            setUserProperty("xxxUserProperty", myProperty)
+// //            setUserProperty("xxxUserProperty", myProperty)
 //        }
     }
 }

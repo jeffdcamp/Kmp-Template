@@ -31,7 +31,7 @@ class CreateIndividualTestDataUseCase(
             phone = Phone("801-555-0000"),
             individualType = IndividualType.HEAD,
             birthDate = LocalDate(1970, 1, 1),
-            alarmTime = LocalTime(7, 0),
+            alarmTime = LocalTime(7, 0)
         )
 
         val individual1a = Individual(
@@ -41,7 +41,7 @@ class CreateIndividualTestDataUseCase(
             phone = Phone("801-555-0001"),
             individualType = IndividualType.CHILD,
             birthDate = LocalDate(1970, 1, 1),
-            alarmTime = LocalTime(7, 0),
+            alarmTime = LocalTime(7, 0)
         )
 
         val household2 = Household(
@@ -55,7 +55,7 @@ class CreateIndividualTestDataUseCase(
             phone = Phone("303-555-1111"),
             individualType = IndividualType.HEAD,
             birthDate = LocalDate(1970, 1, 2),
-            alarmTime = LocalTime(6, 0),
+            alarmTime = LocalTime(6, 0)
         )
 
         individualRepository.saveNewHousehold(household1, listOf(individual1, individual1a))

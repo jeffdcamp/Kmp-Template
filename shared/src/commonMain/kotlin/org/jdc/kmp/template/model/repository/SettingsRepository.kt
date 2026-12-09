@@ -10,7 +10,7 @@ import org.jdc.kmp.template.model.datastore.UserPreferenceDataSource
 
 class SettingsRepository(
     private val userPreferenceDataSource: UserPreferenceDataSource,
-    private val devicePreferenceDataSource: DevicePreferenceDataSource,
+    private val devicePreferenceDataSource: DevicePreferenceDataSource
 ) {
     val themeFlow: Flow<DisplayThemeType> get() = devicePreferenceDataSource.themePref.flow
     fun setThemeAsync(theme: DisplayThemeType) = GlobalScope.launch { devicePreferenceDataSource.themePref.setValue(theme) }
@@ -27,11 +27,11 @@ class SettingsRepository(
 
     suspend fun getAppInstanceId(): String = devicePreferenceDataSource.appInstanceIdPref.flow.first()
 
-    val lastInstalledVersionCodeFlow: Flow<Int> get()  = devicePreferenceDataSource.lastInstalledVersionCodePref.flow
+    val lastInstalledVersionCodeFlow: Flow<Int> get() = devicePreferenceDataSource.lastInstalledVersionCodePref.flow
     suspend fun getLastInstalledVersionCode(): Int = devicePreferenceDataSource.lastInstalledVersionCodePref.flow.first()
     fun setLastInstalledVersionCodeAsync(version: Int) = GlobalScope.launch { devicePreferenceDataSource.lastInstalledVersionCodePref.setValue(version) }
 
-    val rangeFlow: Flow<Int> get()  = devicePreferenceDataSource.rangePref.flow
+    val rangeFlow: Flow<Int> get() = devicePreferenceDataSource.rangePref.flow
     suspend fun getRange(): Int = devicePreferenceDataSource.rangePref.flow.first()
     fun setRangeAsync(range: Int) = GlobalScope.launch { devicePreferenceDataSource.rangePref.setValue(range) }
 

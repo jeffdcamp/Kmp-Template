@@ -46,7 +46,7 @@ fun IndividualScreen(
         navigator = navigator,
         title = stringResource(SharedResources.strings.individual),
         actions = { AppBarMenu(appBarMenuItems) },
-        onNavigationClick = { navigator.pop() },
+        onNavigationClick = { navigator.pop() }
     ) {
         IndividualContent(uiState)
     }
@@ -59,7 +59,9 @@ fun IndividualScreen(
 private fun IndividualContent(uiState: IndividualUiState) {
     when (uiState) {
         IndividualUiState.Loading -> {}
-        is IndividualUiState.Ready -> { IndividualSummary(uiState.individual) }
+        is IndividualUiState.Ready -> {
+            IndividualSummary(uiState.individual)
+        }
         IndividualUiState.Empty -> {}
     }
 }

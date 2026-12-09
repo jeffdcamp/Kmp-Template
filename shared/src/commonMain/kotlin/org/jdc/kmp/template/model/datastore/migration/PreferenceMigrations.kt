@@ -45,7 +45,7 @@ val PREFERENCES_VERSION_KEY: Preferences.Key<Int> get() = intPreferencesKey("pre
 class PreferenceMigrations(
     private val version: Int,
     migrations: List<PreferenceMigration>,
-    private val destructiveFallback: Boolean = false,
+    private val destructiveFallback: Boolean = false
 ) : DataMigration<Preferences> {
 
     private val migrationTree = mutableMapOf<Int, MutableMap<Int, PreferenceMigration>>()
@@ -55,11 +55,7 @@ class PreferenceMigrations(
             val fromVersion = it.fromVersion
             val toVersion = it.toVersion
 
-            var targetMap = migrationTree[fromVersion]
-            if (targetMap == null) {
-                targetMap = mutableMapOf()
-                migrationTree[fromVersion] = targetMap
-            }
+            val targetMap = migrationTree.getOrPut(fromVersion) { mutableMapOf() }
 
             val existing = targetMap[toVersion]
             if (existing != null) {

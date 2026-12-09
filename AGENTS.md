@@ -13,7 +13,11 @@ Use the Gradle wrapper from the repo root:
 - `./gradlew test` — run unit tests for all variants.
 - `./gradlew allTests` — run tests for all targets and produce the aggregated report.
 - `./gradlew connectedDebugAndroidTest` — run Android instrumentation tests on a connected device.
+- `./gradlew checkAll` — run before opening a PR / committing: detektAll + ktlintCheck + Android lint + unit tests (Kover verify).
+- `./gradlew detektAll` — detekt on every module, plain + type-resolved (Android debug / KMP android + desktop).
 - `./gradlew detekt` — run Kotlin static analysis (config is downloaded to `build/config/detektConfig.yml`).
+- `./gradlew ktlintCheck` / `./gradlew ktlintFormat` — Kotlin code style check / auto-fix. Rules are in `.editorconfig`, which is not in git:
+  ktlint tasks download it from the CDN to the project root (`downloadEditorConfig`); delete the file to pick up a newer version.
 - `./gradlew lint` — run Android lint.
 - `./gradlew koverHtmlReport` — generate an HTML coverage report.
 - `./gradlew dependencyUpdates -Drevision=release` — check dependency updates.
@@ -25,6 +29,7 @@ For iOS, open `iosApp/iosApp.xcodeproj` in Xcode; the build invokes `:composeApp
 - Names follow Kotlin conventions: classes in `PascalCase`, functions/vars in `camelCase`, constants in `UPPER_SNAKE_CASE`.
 - Keep package names under `org.jdc.kmp.template`.
 - Run `detekt` before submitting changes that touch Kotlin code.
+- ktlint is a style gate too (no trailing commas, sorted imports); run `./gradlew ktlintFormat` to fix most findings.
 
 ## Testing Guidelines
 - Multiplatform tests use `kotlin.test` with AssertK/MockK/Koin test support in `composeApp/src/commonTest`.

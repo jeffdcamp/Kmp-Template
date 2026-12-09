@@ -19,3 +19,5 @@ captures
 
 # DataStore preference files written by desktop runs
 *.preferences_pb
+# downloaded by ./gradlew downloadEditorConfig (runs before every ktlint task)
+/.editorconfig

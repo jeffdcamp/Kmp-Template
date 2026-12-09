@@ -20,8 +20,12 @@ kotlin {
         optIn.add("kotlinx.coroutines.ExperimentalCoroutinesApi")
     }
 
-    androidLibrary {
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+    android {
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         namespace = "org.jdc.kmp.shared.template"
     }

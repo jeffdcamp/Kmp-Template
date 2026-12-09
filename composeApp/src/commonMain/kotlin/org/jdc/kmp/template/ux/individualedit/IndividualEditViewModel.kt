@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.icerock.moko.resources.StringResource
 import dev.icerock.moko.resources.compose.stringResource
+import kotlin.time.Clock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -36,7 +37,6 @@ import org.jdc.kmp.template.invalid_email
 import org.jdc.kmp.template.model.repository.IndividualRepository
 import org.jdc.kmp.template.ok
 import org.jdc.kmp.template.required
-import kotlin.time.Clock
 
 class IndividualEditViewModel(
     private val individualRepository: IndividualRepository,
@@ -73,7 +73,7 @@ class IndividualEditViewModel(
         birthDate = birthDate,
         alarmTime = alarmTime,
         individualType = individualType,
-        available = available,
+        available = available
     )
 
     /**
@@ -132,16 +132,18 @@ class IndividualEditViewModel(
 
         val formFields = currentFormFields() ?: return@launch
 
-        individualRepository.saveIndividual(individual.copy(
-            firstName = valueOrNull(formFields.firstName)?.let { FirstName(it) },
-            lastName = valueOrNull(formFields.lastName)?.let { LastName(it) },
-            phone = valueOrNull(formFields.phoneNumber)?.let { Phone(it) },
-            email = valueOrNull(formFields.email)?.let { Email(it) },
-            birthDate = formFields.birthDate,
-            alarmTime = formFields.alarmTime,
-            individualType = formFields.individualType,
-            available = formFields.available,
-        ))
+        individualRepository.saveIndividual(
+            individual.copy(
+                firstName = valueOrNull(formFields.firstName)?.let { FirstName(it) },
+                lastName = valueOrNull(formFields.lastName)?.let { LastName(it) },
+                phone = valueOrNull(formFields.phoneNumber)?.let { Phone(it) },
+                email = valueOrNull(formFields.email)?.let { Email(it) },
+                birthDate = formFields.birthDate,
+                alarmTime = formFields.alarmTime,
+                individualType = formFields.individualType,
+                available = formFields.available
+            )
+        )
 
         navigate(Navigation3Action.Pop())
     }
@@ -171,7 +173,7 @@ class IndividualEditViewModel(
                 },
                 individualTypeError = SharedResources.strings.required.takeIf {
                     formFields.individualType == IndividualType.CHILD && formFields.lastName.isEmpty()
-                },
+                }
             )
         }
 
@@ -180,7 +182,7 @@ class IndividualEditViewModel(
             formFields.firstNameError,
             formFields.emailError,
             formFields.birthDateError,
-            formFields.individualTypeError,
+            formFields.individualTypeError
         ).isEmpty()
     }
 
@@ -201,7 +203,7 @@ class IndividualEditViewModel(
             onDismiss = { dismissDialog(dialogUiStateMutableFlow) },
             onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) },
             confirmButtonText = { stringResource(SharedResources.strings.ok) },
-            dismissButtonText = { stringResource(SharedResources.strings.cancel) },
+            dismissButtonText = { stringResource(SharedResources.strings.cancel) }
         )
     }
 
@@ -215,7 +217,7 @@ class IndividualEditViewModel(
             onDismiss = { dismissDialog(dialogUiStateMutableFlow) },
             onDismissRequest = { dismissDialog(dialogUiStateMutableFlow) },
             confirmButtonText = { stringResource(SharedResources.strings.ok) },
-            dismissButtonText = { stringResource(SharedResources.strings.cancel) },
+            dismissButtonText = { stringResource(SharedResources.strings.cancel) }
         )
     }
 }
@@ -237,5 +239,5 @@ data class IndividualEditFormFields(
     val alarmTime: LocalTime? = null,
     val individualType: IndividualType = IndividualType.UNKNOWN,
     val individualTypeError: StringResource? = null,
-    val available: Boolean = false,
+    val available: Boolean = false
 )

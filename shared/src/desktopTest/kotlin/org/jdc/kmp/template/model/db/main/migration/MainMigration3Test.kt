@@ -6,14 +6,14 @@ import androidx.sqlite.execSQL
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isTrue
+import kotlin.test.BeforeTest
+import kotlin.test.Test
 import kotlinx.coroutines.test.runTest
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import org.dbtools.room.ext.deleteDatabaseFiles
 import org.dbtools.room.ext.getColumnIndexOrThrow
 import org.jdc.kmp.template.model.db.main.MainDatabase
-import kotlin.test.BeforeTest
-import kotlin.test.Test
 
 class MainMigration3Test {
 
@@ -21,7 +21,7 @@ class MainMigration3Test {
 
     private val mainDatabaseMigrationTestHelper = MigrationTestHelper(
         schemaDirectoryPath = "schemas".toPath().toNioPath(),
-        driver = BundledSQLiteDriver(),// sqliteDriver,
+        driver = BundledSQLiteDriver(), // sqliteDriver,
         databaseClass = MainDatabase::class,
         databasePath = databasePath.toNioPath()
     )

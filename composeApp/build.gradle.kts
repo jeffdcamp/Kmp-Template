@@ -24,8 +24,12 @@ kotlin {
         optIn.add("kotlinx.coroutines.ExperimentalCoroutinesApi")
     }
 
-    androidLibrary {
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+    android {
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         namespace = "org.jdc.kmp.compose.template"
     }
@@ -130,7 +134,8 @@ licenseManager {
     outputDirs = listOf("./src/main/assets", "./build/licenses")
     excludeGroups = listOf(
         // Church created libraries
-        "org.lds.mobile", "org.lds.sqlite",
+        "org.lds.mobile",
+        "org.lds.sqlite",
 
         // Commercial Licenses
         "com.adobe.marketing.mobile"
@@ -159,7 +164,7 @@ licenseReport {
     configurations = arrayOf("releaseRuntimeClasspath")
 
     filters = arrayOf<com.github.jk1.license.filter.DependencyFilter>(
-        com.github.jk1.license.filter.LicenseBundleNormalizer(),
+        com.github.jk1.license.filter.LicenseBundleNormalizer()
 //        com.github.jk1.license.filter.ExcludeTransitiveDependenciesFilter(),
     )
 
@@ -167,7 +172,7 @@ licenseReport {
         com.github.jk1.license.render.InventoryHtmlReportRenderer("licenses.html"),
         com.github.jk1.license.render.InventoryMarkdownReportRenderer(),
         com.github.jk1.license.render.JsonReportRenderer("licenses.json"),
-        com.github.jk1.license.render.TextReportRenderer("licenses.txt"),
+        com.github.jk1.license.render.TextReportRenderer("licenses.txt")
     )
 
     excludeGroups = arrayOf(
@@ -178,6 +183,6 @@ licenseReport {
 
         // licensed
         "net.zetetic", // transitive of Okta
-        "com.adobe.marketing", // Adobe
+        "com.adobe.marketing" // Adobe
     )
 }

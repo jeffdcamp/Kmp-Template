@@ -5,14 +5,14 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import assertk.assertThat
 import assertk.assertions.isFalse
+import kotlin.test.BeforeTest
+import kotlin.test.Test
 import kotlinx.coroutines.test.runTest
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import org.dbtools.room.ext.columnExists
 import org.dbtools.room.ext.deleteDatabaseFiles
 import org.jdc.kmp.template.model.db.main.MainDatabase
-import kotlin.test.BeforeTest
-import kotlin.test.Test
 
 class MainMigration2Test {
 

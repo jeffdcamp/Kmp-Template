@@ -87,7 +87,7 @@ fun Household.toEntity(): HouseholdEntity {
         name = name,
 
         created = lastModified.value,
-        lastModified = lastModified.value,
+        lastModified = lastModified.value
     )
 }
 
@@ -114,7 +114,7 @@ private fun Individual.toEntity(): IndividualEntity {
         available = available,
 
         created = lastModified.value,
-        lastModified = lastModified.value,
+        lastModified = lastModified.value
     )
 }
 

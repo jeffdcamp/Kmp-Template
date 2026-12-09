@@ -6,6 +6,6 @@ import org.dbtools.kmp.commons.compose.navigation3.deeplink.SimpleRouteMatcher
 import org.dbtools.kmp.commons.network.ktor.toUri
 
 @Serializable
-object DirectoryRoute: NavKey
+object DirectoryRoute : NavKey
 
 object DirectoryRouteMatcher : SimpleRouteMatcher<DirectoryRoute>(DirectoryRoute, "/directory".toUri())

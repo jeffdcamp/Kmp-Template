@@ -3,8 +3,11 @@ package org.jdc.kmp.template.model.db.main
 import androidx.room3.Room
 import assertk.assertThat
 import assertk.assertions.isEqualTo
-import kotlinx.coroutines.test.runTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertNotNull
 import kotlin.time.Clock
+import kotlinx.coroutines.test.runTest
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import org.dbtools.room.ext.deleteDatabaseFiles
@@ -13,9 +16,6 @@ import org.jdc.kmp.template.domain.inline.IndividualId
 import org.jdc.kmp.template.domain.inline.LastName
 import org.jdc.kmp.template.domain.type.IndividualType
 import org.jdc.kmp.template.model.db.main.individual.IndividualEntity
-import kotlin.test.BeforeTest
-import kotlin.test.Test
-import kotlin.test.assertNotNull
 
 class DatabaseTest {
 
@@ -46,7 +46,7 @@ class DatabaseTest {
             phone = null,
             email = null,
             created = Clock.System.now(),
-            lastModified = Clock.System.now(),
+            lastModified = Clock.System.now()
         )
 
         individualDao.insert(writeIndividual)
